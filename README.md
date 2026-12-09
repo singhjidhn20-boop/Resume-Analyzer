@@ -1,5 +1,9 @@
 # Resume-Analyzer
 
+## Production
+
+[Open the Resume Analyzer](https://resume-analyzer-frontend-navy-five.vercel.app/)
+
 ## Deployment split
 
 - **Vercel frontend:** deploy the `frontend/` directory.
