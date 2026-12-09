@@ -19,7 +19,10 @@ async function api(path, options = {}) {
   const headers = { ...(options.headers || {}) };
   headers.Authorization = `Bearer ${token}`;
   const response = await fetch(apiUrl(path), { ...options, headers });
-  const data = await response.json();
+  const text = await response.text();
+  let data;
+  try { data = JSON.parse(text); }
+  catch { throw new Error(`API returned ${response.status}: ${text.slice(0, 80) || "non-JSON response"}`); }
   if (!response.ok) throw new Error(data.error || "Request failed");
   return data;
 }

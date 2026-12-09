@@ -1,11 +1,16 @@
 (async () => {
   const apiBase = (window.SYNAPSE_API_BASE || "").replace(/\/$/, "");
   const apiUrl = (path) => apiBase ? apiBase + path : path;
+  async function readJson(response) {
+    const text = await response.text();
+    try { return JSON.parse(text); }
+    catch { throw new Error(`API returned ${response.status}: ${text.slice(0, 80) || "non-JSON response"}`); }
+  }
   const status = document.querySelector("#databaseStatus");
   if (status) {
     try {
       const response = await fetch(apiUrl("/api/health"));
-      const data = await response.json();
+      const data = await readJson(response);
       status.textContent = data.database === "postgresql"
         ? "PostgreSQL connected"
         : "Demo database ready";
@@ -35,7 +40,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(Object.fromEntries(new FormData(form)))
         });
-        const data = await response.json();
+        const data = await readJson(response);
         if (!response.ok) throw new Error(data.error || "Authentication failed");
         localStorage.setItem("synapse_demo_token", data.token);
         localStorage.setItem("synapse_demo_user", JSON.stringify(data.user));

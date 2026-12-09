@@ -7,10 +7,9 @@ const localApi = ["localhost", "127.0.0.1"].includes(window.location.hostname)
 if (queryApi) {
   localStorage.setItem("SYNAPSE_API_BASE", queryApi.replace(/\/$/, ""));
 }
-window.SYNAPSE_API_BASE =
-  window.SYNAPSE_API_BASE ||
-  queryApi ||
-  metaApi ||
-  storedApi ||
-  localApi ||
-  "";
+const validUrl = (value) => /^https?:\/\//i.test(value || "");
+const productionApi = validUrl(queryApi) ? queryApi
+  : validUrl(metaApi) ? metaApi
+  : validUrl(storedApi) ? storedApi
+  : "";
+window.SYNAPSE_API_BASE = localApi || productionApi;
