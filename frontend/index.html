@@ -3,40 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Synapse | Demo Authentication</title>
+  <title>Synapse | Resume intelligence for campus hiring</title>
+  <meta name="description" content="Synapse matches resumes to employer criteria instantly for students, employers, and college placement teams.">
+  <meta name="theme-color" content="#050b1f">
   <meta name="api-base" content="">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <main class="auth-shell">
-    <a class="auth-brand" href="/" aria-label="Synapse home">
-      <span class="brand-mark">S</span>
-      <strong>Synapse</strong>
-    </a>
-    <section class="auth-card">
-      <span class="eyebrow">Resume intelligence</span>
-      <h1>Choose your workspace</h1>
-      <p class="auth-intro">Select a demo role to open its dedicated dashboard.</p>
-      <div class="demo-roles">
-        <a class="demo-role student" href="/login/student.html">
-          <span class="demo-role-icon">S</span>
-          <span><strong>Student</strong><small>Upload and analyze your resume</small></span>
-          <span>→</span>
-        </a>
-        <a class="demo-role employer" href="/login/employer.html">
-          <span class="demo-role-icon">E</span>
-          <span><strong>Employer</strong><small>Review candidates and job criteria</small></span>
-          <span>→</span>
-        </a>
-        <a class="demo-role admin" href="/login/admin.html">
-          <span class="demo-role-icon">A</span>
-          <span><strong>College Admin</strong><small>Monitor placement performance</small></span>
-          <span>→</span>
-        </a>
-      </div>
-      <div class="database-status"><i></i><span id="databaseStatus">Checking database...</span></div>
-    </section>
-  </main>
+  <div class="site">
+    <header class="site-nav">
+      <a class="brand" href="/" aria-label="Synapse home">
+        <span class="brand-mark">S</span>
+        <strong>Synapse</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#workspaces">Workspaces</a>
+        <a href="#features">Features</a>
+      </nav>
+      <a class="nav-cta" href="/login/student.html">Try the demo</a>
+    </header>
+
+    <main class="site-main">
+      <section class="hero" aria-labelledby="heroTitle">
+        <span class="hero-pill"><b>New</b> Live Postgres-backed matching</span>
+        <h1 id="heroTitle">Resume intelligence, <em>built for campus hiring.</em></h1>
+        <p>Upload a resume once. Synapse reads every skill, scores it against employer criteria, and tells you who is ready.</p>
+        <div class="database-status"><i aria-hidden="true"></i><span id="databaseStatus">Checking database...</span></div>
+      </section>
+
+      <section class="workspace-section" id="workspaces" aria-labelledby="workspacesTitle">
+        <header>
+          <span class="eyebrow">Choose your workspace</span>
+          <h2 id="workspacesTitle">One platform, three perspectives</h2>
+        </header>
+        <div class="demo-roles">
+          <a class="demo-role student" href="/login/student.html">
+            <span class="demo-role-icon" aria-hidden="true">S</span>
+            <span><strong>Student</strong><small>Upload your resume, see your match score, and discover roles you qualify for.</small></span>
+            <span class="demo-role-arrow">Open workspace <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="demo-role employer" href="/login/employer.html">
+            <span class="demo-role-icon" aria-hidden="true">E</span>
+            <span><strong>Employer</strong><small>Review ranked candidates, create requisitions, and evaluate resumes on demand.</small></span>
+            <span class="demo-role-arrow">Open workspace <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="demo-role admin" href="/login/admin.html">
+            <span class="demo-role-icon" aria-hidden="true">A</span>
+            <span><strong>College Admin</strong><small>Monitor student readiness and placement performance across every partner.</small></span>
+            <span class="demo-role-arrow">Open workspace <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="feature-grid" id="features" aria-label="Features">
+        <article class="feature-card">
+          <span class="feature-tag">Parsing</span>
+          <h3>Reads PDF, DOCX and TXT</h3>
+          <p>Resume text is extracted right in the browser, so nothing is lost in formatting.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">Matching</span>
+          <h3>Skill-level eligibility</h3>
+          <p>Every requisition checks degree, CGPA, experience, and required skills in one pass.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-tag">Insights</span>
+          <h3>Live placement metrics</h3>
+          <p>Every analysis is stored in Postgres and rolls up into dashboards for each role.</p>
+        </article>
+      </section>
+
+      <footer class="site-footer">Synapse demo · Resume Analyzer</footer>
+    </main>
+  </div>
   <script src="/api-config.js"></script>
   <script src="/auth.js"></script>
 </body>
