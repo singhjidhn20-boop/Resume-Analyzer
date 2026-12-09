@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Dashboard | Synapse</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+  <div class="role-app" data-role="Student">
+    <aside class="role-sidebar"><a class="brand" href="/"><span class="brand-mark">S</span><strong>Synapse</strong></a><nav><a class="active" href="#overview">Overview</a><a href="#analyze">Analyze resume</a><a href="#jobs">Eligible roles</a></nav><button class="logout-button">Sign out</button></aside>
+    <main class="role-main"><header class="role-header"><div><span class="eyebrow">Student workspace</span><h1 id="roleHeading">Your career overview</h1></div><div class="profile-chip"><span class="avatar">JL</span><span><strong class="profile-name">Jordan Lee</strong><small>Student</small></span></div></header>
+      <section id="overview" class="role-section"><div class="hero-card compact"><div><span class="eyebrow">Placement readiness</span><h2>Your resume, <em>decoded.</em></h2><p>Upload once. Match with employer criteria instantly.</p></div><div class="orb"><strong id="studentScore">--</strong><span>latest match</span></div></div><div class="stats-grid" id="studentStats"></div></section>
+      <section id="analyze" class="role-section"><div class="analyzer-layout"><form class="panel analyzer-form" id="studentAnalyze"><div class="panel-heading"><div><span class="eyebrow">Resume assessment</span><h3>Analyze for a role</h3></div></div><label class="upload-zone" for="resumeFile"><input id="resumeFile" type="file" accept=".txt,.pdf,.docx" hidden><span class="upload-icon">↑</span><strong id="uploadName">Upload resume</strong><small>TXT, PDF or DOCX</small></label><div class="form-grid"><div><label>Full name<input name="name" value="Jordan Lee" required></label></div><div><label>Degree<input name="degree" value="B.Tech CSE" required></label></div><div><label>CGPA<input name="cgpa" type="number" min="0" max="10" step=".1" value="8.4" required></label></div><div><label>Experience<input name="experience" type="number" min="0" value="2" required></label></div></div><label>Employer role<select name="jobId" id="studentJobSelect"></select></label><label>Resume content<textarea name="resumeText" id="resumeText" rows="8" required>Java Spring Boot SQL HTML CSS DSA Git</textarea></label><button class="primary-button" type="submit"><span>Check eligibility</span><span>✦</span></button></form><section class="panel analysis-result" id="studentResult"><div class="empty-state"><div class="empty-icon">✦</div><h3>Ready to analyze</h3><p>Your eligibility report appears here.</p></div></section></div></section>
+      <section id="jobs" class="role-section"><div class="section-heading"><div><span class="eyebrow">Matched opportunities</span><h2>Eligible roles</h2></div></div><div class="jobs-grid" id="studentJobs"></div></section>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="/api-config.js"></script>
+  <script src="/role.js"></script>
+</body>
+</html>

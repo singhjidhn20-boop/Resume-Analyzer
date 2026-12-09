@@ -1,5 +1,42 @@
 # Resume-Analyzer
 
+## Deployment split
+
+- **Vercel frontend:** deploy the `frontend/` directory.
+- **Railway backend:** deploy the `backend/` directory.
+- **Railway PostgreSQL:** attach a PostgreSQL database to the backend service.
+
+The frontend never contains database credentials. It sends authenticated API requests to the public Railway URL.
+
+### Vercel setup
+
+1. Import this repository.
+2. Set the Vercel Root Directory to `frontend`.
+3. Deploy as a static site. No build command is required.
+4. Set the Railway API URL in the browser, or use a query parameter:
+
+```text
+https://your-vercel-site.vercel.app/?api=https://your-railway-service.up.railway.app
+```
+
+After opening that URL once, the API URL is stored in `localStorage`.
+
+### Railway setup
+
+1. Import this repository.
+2. Set the Railway Root Directory to `backend`.
+3. Railway uses `backend/Dockerfile`.
+4. Attach the Railway PostgreSQL plugin.
+5. Set `ALLOWED_ORIGIN` to the exact Vercel domain, for example:
+
+```text
+ALLOWED_ORIGIN=https://your-project.vercel.app
+```
+
+Multiple Vercel origins can be comma-separated.
+
+Railway provides `DATABASE_URL` automatically. The backend accepts both `DATABASE_URL` and local `POSTGRES_URL`, `POSTGRES_USER`, and `POSTGRES_PASSWORD`.
+
 Synapse is a complete demo frontend and Java HTTP backend for the resume analyzer.
 
 ## Project structure

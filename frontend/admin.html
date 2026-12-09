@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>College Admin | Synapse</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+  <div class="role-app" data-role="College Admin">
+    <aside class="role-sidebar"><a class="brand" href="/"><span class="brand-mark">S</span><strong>Synapse</strong></a><nav><a class="active" href="#overview">Overview</a><a href="#students">Student readiness</a><a href="#placements">Placements</a></nav><button class="logout-button">Sign out</button></aside>
+    <main class="role-main"><header class="role-header"><div><span class="eyebrow">College admin workspace</span><h1 id="roleHeading">Placement overview</h1></div><div class="profile-chip"><span class="avatar">AK</span><span><strong class="profile-name">Dr. Alex Kim</strong><small>College Admin</small></span></div></header>
+      <section id="overview" class="role-section"><div class="hero-card compact"><div><span class="eyebrow">Campus intelligence</span><h2>Placement pipeline<br><em>at a glance.</em></h2><p>Track readiness across all active candidates.</p></div><div class="orb"><strong id="adminScore">82%</strong><span>coverage</span></div></div><div class="stats-grid" id="adminStats"></div></section>
+      <section id="students" class="role-section"><div class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Candidate readiness</span><h3>Student database</h3></div><label class="search-field">⌕<input id="adminSearch" placeholder="Search students"></label></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Degree</th><th>CGPA</th><th>Experience</th><th>Match</th><th>Status</th></tr></thead><tbody id="adminTable"></tbody></table></div></div></section>
+      <section id="placements" class="role-section"><div class="section-heading"><div><span class="eyebrow">Recruitment partners</span><h2>Placement roles</h2></div></div><div class="jobs-grid" id="adminJobs"></div></section>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="/api-config.js"></script>
+  <script src="/role.js"></script>
+</body>
+</html>
