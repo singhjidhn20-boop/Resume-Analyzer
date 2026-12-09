@@ -14,9 +14,9 @@
     try {
       const response = await fetch(apiUrl("/api/health"));
       const data = await readJson(response);
-      status.textContent = data.database === "postgresql"
-        ? "PostgreSQL connected"
-        : "Demo database ready";
+      status.textContent = data.database === "neon"
+        ? "Neon Postgres connected"
+        : "Database unavailable";
     } catch {
       status.textContent = "Backend unavailable";
     }
