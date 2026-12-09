@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Sign In | Synapse</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+  <main class="auth-shell role-student">
+    <a class="auth-brand" href="/"><span class="brand-mark">S</span><strong>Synapse</strong></a>
+    <section class="auth-card login-card">
+      <a class="back-link" href="/">← All demo roles</a>
+      <span class="eyebrow">Student workspace</span><h1>Welcome, student</h1><p class="auth-intro">Upload a resume and find eligible roles.</p>
+      <form class="login-form" data-role="Student" data-password="student123" data-email="student@synapse.demo" data-target="/student.html">
+        <label>Email address<input name="email" type="email" value="student@synapse.demo" required></label>
+        <label>Password<div class="password-wrap"><input name="password" type="password" value="student123" required><button type="button" class="text-button">Show</button></div></label>
+        <button class="primary-button" type="submit"><span>Open student dashboard</span><span>→</span></button>
+        <p class="form-error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+  <script src="/api-config.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>

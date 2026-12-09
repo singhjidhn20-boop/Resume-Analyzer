@@ -18,16 +18,20 @@ public class BasicResumeAnalyzer implements ResumeAnalyzer {
     public List<String> extractSkills(String resumeText) {
 
         List<String> foundSkills = new ArrayList<>();
-
-        String text = resumeText.toLowerCase();
+        String text = resumeText == null ? "" : resumeText.toLowerCase(Locale.ROOT);
 
         for (String skill : skillDatabase) {
-
-            if (text.contains(skill)) {
+            String escaped = java.util.regex.Pattern.quote(skill);
+            if (skill.equals("c") || skill.equals("c++") || skill.equals("dsa")) {
+                if (java.util.regex.Pattern.compile(
+                        "(^|[^a-z0-9])" + escaped + "([^a-z0-9]|$)")
+                        .matcher(text).find()) {
+                    foundSkills.add(skill);
+                }
+            } else if (text.contains(skill)) {
                 foundSkills.add(skill);
             }
         }
-
         return foundSkills;
     }
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synapse | Demo Authentication</title>
+  <meta name="api-base" content="">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="auth-brand" href="/" aria-label="Synapse home">
+      <span class="brand-mark">S</span>
+      <strong>Synapse</strong>
+    </a>
+    <section class="auth-card">
+      <span class="eyebrow">Resume intelligence</span>
+      <h1>Choose your workspace</h1>
+      <p class="auth-intro">Select a demo role to open its dedicated dashboard.</p>
+      <div class="demo-roles">
+        <a class="demo-role student" href="/login/student.html">
+          <span class="demo-role-icon">S</span>
+          <span><strong>Student</strong><small>Upload and analyze your resume</small></span>
+          <span>→</span>
+        </a>
+        <a class="demo-role employer" href="/login/employer.html">
+          <span class="demo-role-icon">E</span>
+          <span><strong>Employer</strong><small>Review candidates and job criteria</small></span>
+          <span>→</span>
+        </a>
+        <a class="demo-role admin" href="/login/admin.html">
+          <span class="demo-role-icon">A</span>
+          <span><strong>College Admin</strong><small>Monitor placement performance</small></span>
+          <span>→</span>
+        </a>
+      </div>
+      <div class="database-status"><i></i><span id="databaseStatus">Checking database...</span></div>
+    </section>
+  </main>
+  <script src="/api-config.js"></script>
+  <script src="/auth.js"></script>
+</body>
+</html>
