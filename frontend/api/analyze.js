@@ -1,4 +1,5 @@
 const { JOBS, calculateMatch, extractSkills, handler, readBody, send } = require("./_lib");
+const { query } = require("./_db");
 
 const toNumber = (value, fallback, parse) => {
   const parsed = parse(String(value ?? ""));
@@ -7,7 +8,7 @@ const toNumber = (value, fallback, parse) => {
 
 const round = (value) => Math.round(value * 100) / 100;
 
-module.exports = handler({ auth: true, methods: ["POST"] }, (req, res) => {
+module.exports = handler({ auth: true, methods: ["POST"] }, async (req, res) => {
   const body = readBody(req);
   const name = String(body.name || "Candidate").slice(0, 200);
   const degree = String(body.degree || "B.Tech CSE").slice(0, 100);
@@ -28,6 +29,17 @@ module.exports = handler({ auth: true, methods: ["POST"] }, (req, res) => {
     skills: match >= job.minimumMatch,
   };
 
+  const eligible = checks.degree && checks.cgpa && checks.experience && checks.skills;
+  const missingSkills = requiredSkills.filter((skill) => !detectedSkills.includes(skill));
+  const safeCgpa = Math.max(0, Math.min(cgpa, 10));
+  const safeExperience = Math.max(0, Math.min(experience, 60));
+
+  await query(
+    `INSERT INTO analyses (candidate_name, degree, cgpa, experience, job_id, job_title, match_percentage, eligible, detected_skills, missing_skills)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+    [name, degree, safeCgpa, safeExperience, jobId, job.title, round(match), eligible, detectedSkills, missingSkills]
+  );
+
   send(res, 200, {
     candidate: name,
     degree,
@@ -36,9 +48,9 @@ module.exports = handler({ auth: true, methods: ["POST"] }, (req, res) => {
     jobId,
     jobTitle: job.title,
     matchPercentage: round(match),
-    eligible: checks.degree && checks.cgpa && checks.experience && checks.skills,
+    eligible,
     checks,
     detectedSkills,
-    missingSkills: requiredSkills.filter((skill) => !detectedSkills.includes(skill)),
+    missingSkills,
   });
 });
